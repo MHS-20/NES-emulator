@@ -27,7 +27,7 @@ public:
 
     void reset();
 
-    Mirror Mirror();
+    Mirror mirror();
 
     std::shared_ptr<Mapper> GetMapper();
 

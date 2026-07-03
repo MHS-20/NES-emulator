@@ -153,7 +153,7 @@ void Cartridge::reset()
         pMapper->reset();
 }
 
-Mirror Cartridge::Mirror()
+Mirror Cartridge::mirror()
 {
     Mirror m = pMapper->mirror();
     if (m == Mirror::HARDWARE)
