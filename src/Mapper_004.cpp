@@ -56,23 +56,23 @@ bool Mapper_004::cpuMapWrite(uint16_t addr, uint32_t &mapped_addr, uint8_t data)
             pRegister[nTargetRegister] = data;
 
             if (bCHRInversion) {
+                pCHRBank[0] = pRegister[2];
+                pCHRBank[1] = pRegister[3];
+                pCHRBank[2] = pRegister[4];
+                pCHRBank[3] = pRegister[5];
+                pCHRBank[4] = pRegister[0] & 0xFE;
+                pCHRBank[5] = (pRegister[0] & 0xFE) + 1;
+                pCHRBank[6] = pRegister[1] & 0xFE;
+                pCHRBank[7] = (pRegister[1] & 0xFE) + 1;
+            } else {
                 pCHRBank[0] = pRegister[0] & 0xFE;
-                pCHRBank[1] = pRegister[0] | 0x01;
+                pCHRBank[1] = (pRegister[0] & 0xFE) + 1;
                 pCHRBank[2] = pRegister[1] & 0xFE;
-                pCHRBank[3] = pRegister[1] | 0x01;
+                pCHRBank[3] = (pRegister[1] & 0xFE) + 1;
                 pCHRBank[4] = pRegister[2];
                 pCHRBank[5] = pRegister[3];
                 pCHRBank[6] = pRegister[4];
                 pCHRBank[7] = pRegister[5];
-            } else {
-                pCHRBank[0] = pRegister[0];
-                pCHRBank[1] = pRegister[1];
-                pCHRBank[2] = pRegister[2];
-                pCHRBank[3] = pRegister[3];
-                pCHRBank[4] = pRegister[4];
-                pCHRBank[5] = pRegister[5];
-                pCHRBank[6] = pRegister[6];
-                pCHRBank[7] = pRegister[7];
             }
 
             if (bPRGBankMode) {
