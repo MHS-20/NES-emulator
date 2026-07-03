@@ -229,6 +229,14 @@ uint8_t PPU::ppuRead(uint16_t addr, bool rdonly)
             if (addr >= 0x0C00 && addr <= 0x0FFF)
                 data = tblName[1][addr & 0x03FF];
         }
+        else if (cart->mirror() == Mirror::ONESCREEN_LO)
+        {
+            data = tblName[0][addr & 0x03FF];
+        }
+        else if (cart->mirror() == Mirror::ONESCREEN_HI)
+        {
+            data = tblName[1][addr & 0x03FF];
+        }
     }
     else if (addr >= 0x3F00 && addr <= 0x3FFF)
     {
@@ -279,6 +287,14 @@ void PPU::ppuWrite(uint16_t addr, uint8_t data)
                 tblName[1][addr & 0x03FF] = data;
             if (addr >= 0x0C00 && addr <= 0x0FFF)
                 tblName[1][addr & 0x03FF] = data;
+        }
+        else if (cart->mirror() == Mirror::ONESCREEN_LO)
+        {
+            tblName[0][addr & 0x03FF] = data;
+        }
+        else if (cart->mirror() == Mirror::ONESCREEN_HI)
+        {
+            tblName[1][addr & 0x03FF] = data;
         }
     }
     else if (addr >= 0x3F00 && addr <= 0x3FFF)
@@ -519,7 +535,7 @@ void PPU::clock()
             {
                 int16_t diff = ((int16_t)scanline - (int16_t)OAM[nOAMEntry].y);
 
-                if (diff >= 0 && diff < (control.sprite_size ? 16 : 8) && sprite_count < 8)
+                if (diff >= 0 && diff < (control.sprite_size ? 16 : 8))
                 {
                     if (sprite_count < 8)
                     {
@@ -535,7 +551,7 @@ void PPU::clock()
                 nOAMEntry++;
             }
 
-            status.sprite_overflow = (sprite_count >= 8);
+            status.sprite_overflow = (sprite_count > 8);
         }
 
         if (cycle == 340)
