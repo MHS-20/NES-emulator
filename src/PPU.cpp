@@ -748,7 +748,8 @@ void PPU::clock()
         }
     }
 
-    vScreen[scanline * 256 + (cycle - 1)] = GetColourFromPaletteRam(palette, pixel);
+    if (scanline >= 0 && scanline < 240 && cycle >= 1 && cycle <= 256)
+        vScreen[scanline * 256 + (cycle - 1)] = GetColourFromPaletteRam(palette, pixel);
 
     cycle++;
     if (mask.render_background || mask.render_sprites)
